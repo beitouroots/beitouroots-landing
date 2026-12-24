@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Beitou Roots, Inc. | An independent app studio</title>
-<meta name="description" content="Beitou Roots is an independent San Francisco app studio building daily habits people love, makers of DailyT, Best Trivia Bars, Tickers, Flights, and Clock." />
+<meta name="description" content="Beitou Roots is an independent San Francisco app studio building daily habits people love, makers of DailyT, Best Trivia Bars, Tickers, Flights, Clock, and the Luis, Hagen, and Oakly games." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -84,8 +84,8 @@
     background:linear-gradient(180deg,var(--card),#26263275);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
   .card::before{content:"";position:absolute;inset:0;opacity:.5;background:var(--accent-glow);pointer-events:none}
   .card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-  .card.dailyt:hover,.card.btb:hover,.card.research:hover,.card.tickers:hover,.card.fleet:hover,.card.clock:hover{border-color:var(--purple)}
-  .card.dailyt,.card.btb,.card.research,.card.tickers,.card.fleet,.card.clock{--accent-glow:radial-gradient(420px 220px at 88% -10%,rgba(166,112,255,.20),transparent 60%)}
+  .card.dailyt:hover,.card.btb:hover,.card.research:hover,.card.tickers:hover,.card.fleet:hover,.card.clock:hover,.card.luis:hover,.card.hagen:hover,.card.oakly:hover,.card.compound:hover{border-color:var(--purple)}
+  .card.dailyt,.card.btb,.card.research,.card.tickers,.card.fleet,.card.clock,.card.luis,.card.hagen,.card.oakly,.card.compound{--accent-glow:radial-gradient(420px 220px at 88% -10%,rgba(166,112,255,.20),transparent 60%)}
   .ptop{display:flex;align-items:center;gap:16px;position:relative}
   .tile{width:60px;height:60px;border-radius:15px;display:flex;align-items:center;justify-content:center;
     font-weight:800;font-size:30px;flex-shrink:0}
@@ -95,6 +95,7 @@
   .tile.k{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:30px}
   .tile.f{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:28px}
   .tile.c{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:27px}
+  .tile.g{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:28px}
   .pname{font-size:18px;font-weight:800;letter-spacing:-.01em;color:#fff}
   .card.research .pname{white-space:nowrap}
   .pcat{font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--muted);margin-top:3px}
@@ -107,6 +108,7 @@
   .mini-brand:hover{transform:translateY(-1px);filter:brightness(1.06)}
   .mini-line{border:1px solid var(--line);color:var(--ink)}
   .mini-line:hover{border-color:var(--purple);color:#fff;background:rgba(166,112,255,.08)}
+  .mini-soon{border:1px dashed var(--line);color:var(--muted);cursor:default}
   .appstore{display:inline-block;line-height:0;transition:transform .2s}
   .appstore:hover{transform:translateY(-1px)}
   .appstore img{height:44px;width:auto;display:block}
@@ -246,6 +248,69 @@
           <p class="pdesc">Turn any old iPad or screen into a gorgeous split-flap flip clock. Live time, date, and a fresh daily line, with themes, ticking seconds, and countdowns to the moments you are waiting for.</p>
           <div class="pbtns">
             <a class="mini mini-brand" href="https://clock.beitouroots.com" target="_blank" rel="noopener">Open the clock →</a>
+          </div>
+        </div>
+
+        <!-- LUIS -->
+        <div class="card luis">
+          <a class="card-link" href="https://luis.beitouroots.com" target="_blank" rel="noopener" aria-label="Play Luis"></a>
+          <div class="ptop">
+            <div class="tile g">🍷</div>
+            <div>
+              <div class="pname">Luis</div>
+              <div class="pcat">Wine-Pouring Arcade Game</div>
+            </div>
+          </div>
+          <p class="pdesc">Made for Vanessa and Gidget. Step behind the bar of a cozy wine country tasting room, where Gidget the pup wanders between the stools and your regulars are counting on you. Hold the lever, pour to the line, and let the bubbly settle. Best played with your phone sideways.</p>
+          <div class="pbtns">
+            <a class="mini mini-brand" href="https://luis.beitouroots.com" target="_blank" rel="noopener">Pour a glass →</a>
+          </div>
+        </div>
+
+        <!-- HAGEN -->
+        <div class="card hagen">
+          <a class="card-link" href="https://hagen.beitouroots.com" target="_blank" rel="noopener" aria-label="Play Hagen"></a>
+          <div class="ptop">
+            <div class="tile g">💥</div>
+            <div>
+              <div class="pname">Hagen: City Blaster</div>
+              <div class="pcat">Arcade City Racer</div>
+            </div>
+          </div>
+          <p class="pdesc">Uncle Mel built this one for Hagen. Pick a ride from the garage and blast your way across San Francisco, Austin, Chicago, and Twin Falls, with Captain Clawbot and Uncle Mel swooping in whenever you need backup. Three minutes, one best score, and someone always has your back.</p>
+          <div class="pbtns">
+            <a class="mini mini-brand" href="https://hagen.beitouroots.com" target="_blank" rel="noopener">Start blasting →</a>
+          </div>
+        </div>
+
+        <!-- OAKLY -->
+        <div class="card oakly">
+          <a class="card-link" href="https://oakly.beitouroots.com" target="_blank" rel="noopener" aria-label="Play Oakly"></a>
+          <div class="ptop">
+            <div class="tile g">🦄</div>
+            <div>
+              <div class="pname">Oakly: Unicorn Rescue</div>
+              <div class="pcat">Unicorn Adventure Game</div>
+            </div>
+          </div>
+          <p class="pdesc">Uncle Mel made this one for Oakly: a unicorn, a magic horn, a closet full of outfits, and a town full of lost pups waiting to be rescued. Lasso them, scrub off the mud at bath time, and if they get too quick, Uncle Mel rides in to help.</p>
+          <div class="pbtns">
+            <a class="mini mini-brand" href="https://oakly.beitouroots.com" target="_blank" rel="noopener">Ride now →</a>
+          </div>
+        </div>
+
+        <!-- COMPOUND -->
+        <div class="card compound">
+          <div class="ptop">
+            <div class="tile g">📈</div>
+            <div>
+              <div class="pname">Compound</div>
+              <div class="pcat">Money Life-Sim &#183; Coming Soon</div>
+            </div>
+          </div>
+          <p class="pdesc">Built on a simple wish: that every kid learns how money grows before they need it. Start at age 12, make one money decision at a time, and watch your choices compound into a life. Every win and every mistake is something you feel, not a lecture.</p>
+          <div class="pbtns">
+            <span class="mini mini-soon">Coming soon</span>
           </div>
         </div>
       </div>
