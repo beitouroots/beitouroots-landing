@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Beitou Roots, Inc. | An independent app studio</title>
-<meta name="description" content="Beitou Roots is an independent San Francisco app studio building daily habits people love, makers of DailyT, Best Trivia Bars, Tickers, Flights, Clock, and the Luis, Hagen, and Oakly games." />
+<meta name="description" content="Beitou Roots is an independent San Francisco app studio building daily habits people love, makers of DailyT, Guess How Much, Best Trivia Bars, Tickers, Flights, Clock, and the Luis, Hagen, and Oakly games." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -84,8 +84,9 @@
     background:linear-gradient(180deg,var(--card),#26263275);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
   .card::before{content:"";position:absolute;inset:0;opacity:.5;background:var(--accent-glow);pointer-events:none}
   .card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-  .card.dailyt:hover,.card.btb:hover,.card.research:hover,.card.tickers:hover,.card.fleet:hover,.card.clock:hover,.card.luis:hover,.card.hagen:hover,.card.oakly:hover,.card.compound:hover{border-color:var(--purple)}
-  .card.dailyt,.card.btb,.card.research,.card.tickers,.card.fleet,.card.clock,.card.luis,.card.hagen,.card.oakly,.card.compound{--accent-glow:radial-gradient(420px 220px at 88% -10%,rgba(166,112,255,.20),transparent 60%)}
+  .card.dailyt:hover,.card.btb:hover,.card.ghm:hover,.card.research:hover,.card.tickers:hover,.card.fleet:hover,.card.clock:hover,.card.luis:hover,.card.hagen:hover,.card.oakly:hover,.card.compound:hover{border-color:var(--purple)}
+  .card.dailyt,.card.btb,.card.ghm,.card.research,.card.tickers,.card.fleet,.card.clock,.card.luis,.card.hagen,.card.oakly,.card.compound{--accent-glow:radial-gradient(420px 220px at 88% -10%,rgba(166,112,255,.20),transparent 60%)}
+  .card.compound:last-child:nth-child(odd){grid-column:1/-1}
   .ptop{display:flex;align-items:center;gap:16px;position:relative}
   .tile{width:60px;height:60px;border-radius:15px;display:flex;align-items:center;justify-content:center;
     font-weight:800;font-size:30px;flex-shrink:0}
@@ -95,6 +96,7 @@
   .tile.k{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:30px}
   .tile.f{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:28px}
   .tile.c{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:27px}
+  .tile.h{background:#2746F5 url('https://guesshowmuchgame.com/icon.png') center/cover no-repeat;box-shadow:0 8px 24px rgba(139,92,246,.5)}
   .tile.g{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:28px}
   .pname{font-size:18px;font-weight:800;letter-spacing:-.01em;color:#fff}
   .card.research .pname{white-space:nowrap}
@@ -168,6 +170,22 @@
               <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/white/en-us?size=250x83" alt="Download on the App Store" />
             </a>
             <a class="mini mini-brand" href="https://www.dailytgame.com" target="_blank" rel="noopener">Play on web →</a>
+          </div>
+        </div>
+
+        <!-- GUESS HOW MUCH -->
+        <div class="card ghm">
+          <a class="card-link" href="https://guesshowmuchgame.com" target="_blank" rel="noopener" aria-label="Play Guess How Much"></a>
+          <div class="ptop">
+            <div class="tile h"></div>
+            <div>
+              <div class="pname">Guess How Much?</div>
+              <div class="pcat">Daily Price Guessing Game</div>
+            </div>
+          </div>
+          <p class="pdesc">7 Products. 4 Prices each. Some are on shelves today, some are straight out of your childhood. Grandma Pearl and the gang react to every guess, and a free new game lands every day.</p>
+          <div class="pbtns">
+            <a class="mini mini-brand" href="https://guesshowmuchgame.com" target="_blank" rel="noopener">Play today →</a>
           </div>
         </div>
 
