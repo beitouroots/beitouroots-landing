@@ -1,355 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beitou Roots, Inc. | An independent app studio</title>
-<meta name="description" content="Beitou Roots is an independent San Francisco app studio building daily habits people love, makers of DailyT, Guess How Much, Best Trivia Bars, Tickers, Flights, Clock, and the Luis, Hagen, and Oakly games." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<meta name="description" content="Beitou Roots is a San Francisco app studio. Play DailyT, Guess How Much, Hagen, Oakly and Luis, or check Beitou Roots Research, Tickers, Flights, Clock and Best Trivia Bars.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://beitouroots.com/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://beitouroots.com/">
+<meta property="og:title" content="Beitou Roots">
+<meta property="og:description" content="Future-proofing businesses with elite AI integration">
+<meta property="og:image" content="https://beitouroots.com/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;700&family=Dela+Gothic+One&display=swap">
 <style>
-  :root{
-    --bg:#252531;
-    --bg-deep:#1c1c26;
-    --card:#2c2c3a;
-    --card-hi:#32324380;
-    --ink:#ECECF4;
-    --muted:#A7A7BC;
-    --faint:#6E6E84;
-    --line:#3A3A4C;
-    --purple:#A670FF;
-    --blue:#7098FF;
-    --gold:#E8B84B;
-    --gold-deep:#C9962B;
-    --grad:linear-gradient(45deg,#A670FF 0%,#7098FF 100%);
-    --grad-soft:linear-gradient(135deg,rgba(166,112,255,.18),rgba(112,152,255,.10));
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    background:var(--bg);
-    color:var(--ink);
-    -webkit-font-smoothing:antialiased;
-    line-height:1.6;
-    overflow-x:hidden;
-  }
-  /* faint geometric backdrop */
-  body::before{
-    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:
-      radial-gradient(900px 600px at 78% -8%,rgba(112,152,255,.10),transparent 60%),
-      radial-gradient(800px 600px at 8% 12%,rgba(166,112,255,.10),transparent 55%),
-      repeating-linear-gradient(135deg,rgba(255,255,255,.013) 0 2px,transparent 2px 90px);
-  }
-  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 28px}
-
-  /* NAV */
-  nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
-    max-width:1120px;margin:0 auto;padding:26px 28px}
-  .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.16em;font-size:13px}
-  .brand .dot{width:22px;height:22px;border-radius:7px;background:var(--grad);
-    box-shadow:0 4px 16px rgba(166,112,255,.45)}
-  .nav-cta{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--muted);
-    text-decoration:none;border:1px solid var(--line);padding:9px 18px;border-radius:9px;transition:.25s}
-  .nav-cta:hover{color:#fff;border-color:var(--purple);background:rgba(166,112,255,.08)}
-
-  /* HERO */
-  header{position:relative;z-index:1;padding:78px 0 64px}
-  .accent{width:64px;height:3px;border-radius:3px;background:var(--grad);margin-bottom:30px}
-  h1{font-weight:200;font-size:clamp(46px,8.2vw,104px);line-height:.98;letter-spacing:.02em;
-    background:linear-gradient(92deg,#7B4ADB 0%,#A87FEF 50%,#fff 100%);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .tagline{margin-top:26px;font-size:clamp(19px,2.5vw,27px);font-weight:500;color:#fff;white-space:nowrap}
-  .sub{margin-top:14px;font-size:clamp(15px,1.7vw,18px);color:var(--muted);max-width:560px}
-  .hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:14.5px;letter-spacing:.02em;
-    text-decoration:none;padding:14px 26px;border-radius:11px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
-  .btn-primary{background:var(--grad);color:#16151a;box-shadow:0 10px 30px rgba(120,120,255,.30)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(120,120,255,.42)}
-  .btn-ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.02)}
-  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--purple);background:rgba(166,112,255,.08)}
-  .btn .arw{transition:transform .2s}
-  .btn:hover .arw{transform:translateX(4px)}
-
-  /* SECTION HEADS */
-  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--purple);text-transform:uppercase}
-  .sec-title{font-size:clamp(26px,3.6vw,38px);font-weight:700;letter-spacing:-.01em;margin-top:12px;color:#fff}
-
-  /* PRODUCTS */
-  section{position:relative;z-index:1;padding:46px 0}
-  .products{margin-top:38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px}
-  .card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;padding:30px;
-    background:linear-gradient(180deg,var(--card),#26263275);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
-  .card::before{content:"";position:absolute;inset:0;opacity:.5;background:var(--accent-glow);pointer-events:none}
-  .card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-  .card.dailyt:hover,.card.btb:hover,.card.ghm:hover,.card.research:hover,.card.tickers:hover,.card.fleet:hover,.card.clock:hover,.card.luis:hover,.card.hagen:hover,.card.oakly:hover,.card.compound:hover{border-color:var(--purple)}
-  .card.dailyt,.card.btb,.card.ghm,.card.research,.card.tickers,.card.fleet,.card.clock,.card.luis,.card.hagen,.card.oakly,.card.compound{--accent-glow:radial-gradient(420px 220px at 88% -10%,rgba(166,112,255,.20),transparent 60%)}
-  .card.compound:last-child:nth-child(odd){grid-column:1/-1}
-  .ptop{display:flex;align-items:center;gap:16px;position:relative}
-  .tile{width:60px;height:60px;border-radius:15px;display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:30px;flex-shrink:0}
-  .tile.t{background:#6E63FF url('https://www.dailytgame.com/icon.png') center/280% no-repeat;box-shadow:0 8px 24px rgba(139,92,246,.5)}
-  .tile.b{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:27px}
-  .tile.r{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:28px}
-  .tile.k{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:30px}
-  .tile.f{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:28px}
-  .tile.c{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:27px}
-  .tile.h{background:#2746F5 url('https://guesshowmuchgame.com/icon.png') center/cover no-repeat;box-shadow:0 8px 24px rgba(139,92,246,.5)}
-  .tile.g{background:linear-gradient(140deg,#8B5CF6,#6E63FF);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.5);font-size:28px}
-  .pname{font-size:18px;font-weight:800;letter-spacing:-.01em;color:#fff}
-  .card.research .pname{white-space:nowrap}
-  .pcat{font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--muted);margin-top:3px}
-  .pdesc{margin-top:16px;font-size:15.5px;color:#CFCFE0;line-height:1.62}
-  .pbtns{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:relative;z-index:5}
-  .card-link{position:absolute;inset:0;z-index:4;border-radius:20px}
-  .mini{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:12px;text-decoration:none;
-    height:44px;min-width:132px;padding:0 8px;border-radius:10px;transition:.2s}
-  .mini-brand{background:var(--grad);color:#fff}
-  .mini-brand:hover{transform:translateY(-1px);filter:brightness(1.06)}
-  .mini-line{border:1px solid var(--line);color:var(--ink)}
-  .mini-line:hover{border-color:var(--purple);color:#fff;background:rgba(166,112,255,.08)}
-  .mini-soon{border:1px dashed var(--line);color:var(--muted);cursor:default}
-  .appstore{display:inline-block;line-height:0;transition:transform .2s}
-  .appstore:hover{transform:translateY(-1px)}
-  .appstore img{height:44px;width:auto;display:block}
-
-  /* CONTACT */
-  .contact{text-align:center;padding:78px 0}
-  .contact h2{font-size:clamp(28px,4.4vw,46px);font-weight:700;letter-spacing:-.015em;color:#fff;max-width:680px;margin:0 auto}
-  .contact .sub{margin:18px auto 0}
-  .contact .btn{margin-top:32px}
-
-  /* FOOTER */
-  footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px 0 44px}
-  .foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
-    font-size:13px;color:var(--faint)}
-  .foot a{color:var(--muted);text-decoration:none}
-  .foot a:hover{color:#fff}
-  .foot-links{display:flex;gap:22px;flex-wrap:wrap}
-
-  @media(max-width:760px){
-    .products{grid-template-columns:1fr}
-    nav{padding:20px}
-    header{padding:48px 0 40px}
-    .hero-cta{gap:10px}
-    .tagline{white-space:normal}
-  }
+body{margin:0;background:#000000}
+a{color:#ffffff}a:hover{color:#A8A8A8}
+a:focus-visible{outline:3px solid #A8A8A8;outline-offset:3px}
+img{display:block}
+.row2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:940px){.row2,.row3{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
+<div style="font-family: 'Albert Sans', sans-serif; color: #ffffff; background: #000000; font-size: 17px; line-height: 1.55">
 
-  <header>
-    <div class="wrap">
-      <div class="accent"></div>
-      <h1>BEITOU ROOTS</h1>
-      <p class="tagline">Future-proofing businesses with elite AI integration</p>
-    </div>
-  </header>
+<header style="text-align: center; padding: clamp(48px, 5.4vw, 72px) 20px 0">
+<svg role="img" aria-label="Hot spring symbol" viewBox="0 0 200 200" style="display: block; margin: 0 auto; width: clamp(104px, 11vw, 140px); height: auto">
+<circle cx="100" cy="100" r="100" fill="#ffffff"></circle>
+<g fill="#000000">
+<path d="M74 54C91 82 65 94 77 123C79 129 71 132 67 126C53 98 79 86 66 59C63 52 70 48 74 54z"></path>
+<path d="M104 38C126 76 91 92 107 129C109 136 100 139 96 132C78 95 112 80 95 44C92 36 100 31 104 38z"></path>
+<path d="M134 54C151 82 125 94 137 123C139 129 131 132 127 126C113 98 139 86 126 59C123 52 130 48 134 54z"></path>
+</g>
+<path d="M47 104C12 134 40 160 100 160C160 160 188 134 153 104" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round"></path>
+</svg>
+<h1 style="margin: 28px 0 0; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: clamp(40px, 6.6vw, 84px); line-height: 1.05">Beitou Roots</h1>
+<p style="margin: 16px 0 0; font-size: clamp(18px, 1.9vw, 23px); font-weight: 500; line-height: 1.4; text-wrap: balance">Future-proofing businesses with elite AI integration</p>
+</header>
 
-  <section id="products">
-    <div class="wrap">
-      <div class="eyebrow">Our Products</div>
-      <h2 class="sec-title">Things we've shipped</h2>
+<main style="max-width: 1240px; margin: 0 auto; padding: 80px clamp(20px, 3.2vw, 40px) 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 80px">
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0 0 8px; text-align: center; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: clamp(26px, 3vw, 36px); line-height: 1.2">Daily Games</h2>
+<div class="row2" style="display: grid; gap: 24px">
+<article style="background: #000000; border: 1px solid #4A4A4A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img src="images/dailyt.png" alt="DailyT start screen in dark mode" style="width: 100%; aspect-ratio: 40 / 21; object-fit: cover; object-position: center">
+<div style="flex: 1; padding: 24px 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #4A4A4A">
+<h3 style="margin: 0; font-size: 23px; line-height: 1.2; font-weight: 700">DailyT</h3>
+<p style="margin: 0; font-size: 15px; color: #A8A8A8; font-weight: 500">Daily trivia game for iPhone and web</p>
+<p style="margin: 8px 0 20px; font-size: 16px; color: #D0D0D0">Six electric questions. One hidden theme. A daily brain game built to fuel friendly group-chat rivalries. Solve it, grab your emoji grid, and prove you're the smartest one in the chat.</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px"><a target="_blank" rel="noopener" href="https://www.dailytgame.com" style="display: inline-flex; align-items: center; justify-content: center; min-width: 168px; min-height: 48px; padding: 0 20px; box-sizing: border-box; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; background: #ffffff; color: #000000; border: 1px solid #ffffff">Play on web</a><a target="_blank" rel="noopener" href="https://apps.apple.com/app/dailyt-game/id6773089612" style="display: inline-block; line-height: 0; margin: -1px 0"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/white/en-us?size=250x83" alt="Download DailyT on the App Store" style="height: 50px; width: auto"></a></div>
+</div>
+</article>
+<article style="background: #000000; border: 1px solid #4A4A4A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img src="images/guess-how-much.jpg" alt="Guess How Much cast: Ruby, Cash, Bill, Grandma Pearl, Caren and Lexi" style="width: 100%; aspect-ratio: 40 / 21; object-fit: cover; object-position: center">
+<div style="flex: 1; padding: 24px 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #4A4A4A">
+<h3 style="margin: 0; font-size: 23px; line-height: 1.2; font-weight: 700">Guess How Much?</h3>
+<p style="margin: 0; font-size: 15px; color: #A8A8A8; font-weight: 500">Daily price guessing game</p>
+<p style="margin: 8px 0 20px; font-size: 16px; color: #D0D0D0">7 Products. 4 Prices each. Some are on shelves today, some are straight out of your childhood. Grandma Pearl and the gang react to every guess, and a free new game lands every day.</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px"><a target="_blank" rel="noopener" href="https://guesshowmuchgame.com" style="display: inline-flex; align-items: center; justify-content: center; min-width: 168px; min-height: 48px; padding: 0 20px; box-sizing: border-box; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; background: #ffffff; color: #000000; border: 1px solid #ffffff">Play today</a></div>
+</div>
+</article>
+</div>
+<div class="row3" style="display: grid; gap: 24px">
+<article style="background: #000000; border: 1px solid #4A4A4A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img loading="lazy" src="images/hagen.jpg" alt="Hagen driving a blue truck through San Francisco" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
+<div style="flex: 1; padding: 24px 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #4A4A4A">
+<h3 style="margin: 0; font-size: 23px; line-height: 1.2; font-weight: 700">Hagen: City Blaster</h3>
+<p style="margin: 0; font-size: 15px; color: #A8A8A8; font-weight: 500">Arcade city racer</p>
+<p style="margin: 8px 0 20px; font-size: 16px; color: #D0D0D0">Every kid deserves a city to blast through and a sidekick who never lets them down. Hagen gets four cities, from San Francisco to Twin Falls, plus a garage full of rides, a buddy named Captain Clawbot, and an uncle who rolls in shouting “I got you, bro!” right when you need it most.</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px"><a target="_blank" rel="noopener" href="https://hagen.beitouroots.com" style="display: inline-flex; align-items: center; justify-content: center; min-width: 168px; min-height: 48px; padding: 0 20px; box-sizing: border-box; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; background: #ffffff; color: #000000; border: 1px solid #ffffff">Start blasting</a></div>
+</div>
+</article>
+<article style="background: #000000; border: 1px solid #4A4A4A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img loading="lazy" src="images/oakly.jpg" alt="Oakly riding a blue unicorn outside the rescue" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
+<div style="flex: 1; padding: 24px 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #4A4A4A">
+<h3 style="margin: 0; font-size: 23px; line-height: 1.2; font-weight: 700">Oakly: Unicorn Rescue</h3>
+<p style="margin: 0; font-size: 15px; color: #A8A8A8; font-weight: 500">Unicorn adventure game</p>
+<p style="margin: 8px 0 20px; font-size: 16px; color: #D0D0D0">Lost pups, muddy paws, and one brave rider on a unicorn with a magic horn. Oakly’s mission: lasso every stray, scrub away the mud at bath time, and bring them all home before the clock runs out. Pick an outfit from the closet first, and if the pups get too quick, help comes galloping in.</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px"><a target="_blank" rel="noopener" href="https://oakly.beitouroots.com" style="display: inline-flex; align-items: center; justify-content: center; min-width: 168px; min-height: 48px; padding: 0 20px; box-sizing: border-box; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; background: #ffffff; color: #000000; border: 1px solid #ffffff">Ride now</a></div>
+</div>
+</article>
+<article style="background: #000000; border: 1px solid #4A4A4A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img loading="lazy" src="images/luis.jpg" alt="The Luis wine bar with two guests waiting" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
+<div style="flex: 1; padding: 24px 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #4A4A4A">
+<h3 style="margin: 0; font-size: 23px; line-height: 1.2; font-weight: 700">Luis</h3>
+<p style="margin: 0; font-size: 15px; color: #A8A8A8; font-weight: 500">Wine-pouring arcade game</p>
+<p style="margin: 8px 0 20px; font-size: 16px; color: #D0D0D0">Somewhere in wine country, the lights are low, the regulars are settling in, and a little pup named Gidget is making the rounds under the stools. Luis hands you the lever and one simple job: pour it to the line, let the bubbly settle, and send everyone home happy.</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px"><a target="_blank" rel="noopener" href="https://luis.beitouroots.com" style="display: inline-flex; align-items: center; justify-content: center; min-width: 168px; min-height: 48px; padding: 0 20px; box-sizing: border-box; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; background: #ffffff; color: #000000; border: 1px solid #ffffff">Pour a glass</a></div>
+</div>
+</article>
+</div>
+</section>
 
-      <div class="products">
-        <!-- DAILYT -->
-        <div class="card dailyt">
-          <a class="card-link" href="https://www.dailytgame.com" target="_blank" rel="noopener" aria-label="Visit the DailyT website"></a>
-          <div class="ptop">
-            <div class="tile t"></div>
-            <div>
-              <div class="pname">DailyT</div>
-              <div class="pcat">Daily Trivia Game · iOS &amp; Web</div>
-            </div>
-          </div>
-          <p class="pdesc">Six electric questions. One hidden theme. A daily brain game built to fuel friendly group-chat rivalries. Solve it, grab your emoji grid, and prove you're the smartest one in the chat.</p>
-          <div class="pbtns">
-            <a class="appstore" href="https://apps.apple.com/app/dailyt-game/id6773089612" target="_blank" rel="noopener" aria-label="Download DailyT on the App Store">
-              <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/white/en-us?size=250x83" alt="Download on the App Store" />
-            </a>
-            <a class="mini mini-brand" href="https://www.dailytgame.com" target="_blank" rel="noopener">Play on web →</a>
-          </div>
-        </div>
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0 0 8px; text-align: center; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: clamp(26px, 3vw, 36px); line-height: 1.2">Financial</h2>
+<div class="row2" style="display: grid; gap: 24px">
+<article style="background: #000000; border: 1px solid #4A4A4A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img loading="lazy" src="images/research.jpg" alt="Afternoon Buzz market recap" style="width: 100%; aspect-ratio: 40 / 21; object-fit: cover; object-position: center top">
+<div style="flex: 1; padding: 24px 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #4A4A4A">
+<h3 style="margin: 0; font-size: 23px; line-height: 1.2; font-weight: 700">Beitou Roots Research</h3>
+<p style="margin: 0; font-size: 15px; color: #A8A8A8; font-weight: 500">Daily market pulse</p>
+<p style="margin: 8px 0 20px; font-size: 16px; color: #D0D0D0">Market pulse, twice a day. The Morning and Afternoon Buzz break down the market moves that matter, plus a Big Brain deep dive, in a tone that actually keeps you reading.</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px"><a target="_blank" rel="noopener" href="https://research.beitouroots.com" style="display: inline-flex; align-items: center; justify-content: center; min-width: 168px; min-height: 48px; padding: 0 20px; box-sizing: border-box; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; background: #ffffff; color: #000000; border: 1px solid #ffffff">Read the latest</a></div>
+</div>
+</article>
+<article style="background: #000000; border: 1px solid #4A4A4A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img loading="lazy" src="images/tickers.jpg" alt="Heat map of stock prices in red and green" style="width: 100%; aspect-ratio: 40 / 21; object-fit: cover; object-position: center">
+<div style="flex: 1; padding: 24px 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #4A4A4A">
+<h3 style="margin: 0; font-size: 23px; line-height: 1.2; font-weight: 700">Tickers</h3>
+<p style="margin: 0; font-size: 15px; color: #A8A8A8; font-weight: 500">Live stock and crypto heat map</p>
+<p style="margin: 8px 0 20px; font-size: 16px; color: #D0D0D0">A live, color-coded heat map of the stocks and crypto you actually watch. Green for up, red for down, refreshed in real time, with one tap to dig into any ticker.</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px"><a target="_blank" rel="noopener" href="https://tickers.beitouroots.com" style="display: inline-flex; align-items: center; justify-content: center; min-width: 168px; min-height: 48px; padding: 0 20px; box-sizing: border-box; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; background: #ffffff; color: #000000; border: 1px solid #ffffff">Open the board</a></div>
+</div>
+</article>
+</div>
+</section>
 
-        <!-- GUESS HOW MUCH -->
-        <div class="card ghm">
-          <a class="card-link" href="https://guesshowmuchgame.com" target="_blank" rel="noopener" aria-label="Play Guess How Much"></a>
-          <div class="ptop">
-            <div class="tile h"></div>
-            <div>
-              <div class="pname">Guess How Much?</div>
-              <div class="pcat">Daily Price Guessing Game</div>
-            </div>
-          </div>
-          <p class="pdesc">7 Products. 4 Prices each. Some are on shelves today, some are straight out of your childhood. Grandma Pearl and the gang react to every guess, and a free new game lands every day.</p>
-          <div class="pbtns">
-            <a class="mini mini-brand" href="https://guesshowmuchgame.com" target="_blank" rel="noopener">Play today →</a>
-          </div>
-        </div>
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0 0 8px; text-align: center; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: clamp(26px, 3vw, 36px); line-height: 1.2">Info</h2>
+<div class="row3" style="display: grid; gap: 24px">
+<article style="background: #000000; border: 1px solid #4A4A4A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img loading="lazy" src="images/flights.jpg" alt="Split-flap departures board for San Francisco" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top">
+<div style="flex: 1; padding: 24px 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #4A4A4A">
+<h3 style="margin: 0; font-size: 23px; line-height: 1.2; font-weight: 700">Flights</h3>
+<p style="margin: 0; font-size: 15px; color: #A8A8A8; font-weight: 500">Split-flap airport board</p>
+<p style="margin: 8px 0 20px; font-size: 16px; color: #D0D0D0">Turn any old iPad or screen into a beautiful, always-on split-flap departures board. Pick your home airport for live flights, or run the timeless demo board, complete with the satisfying clack.</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px"><a target="_blank" rel="noopener" href="https://flights.beitouroots.com" style="display: inline-flex; align-items: center; justify-content: center; min-width: 168px; min-height: 48px; padding: 0 20px; box-sizing: border-box; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; background: #ffffff; color: #000000; border: 1px solid #ffffff">Open the flights</a></div>
+</div>
+</article>
+<article style="background: #000000; border: 1px solid #4A4A4A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img loading="lazy" src="images/clock.jpg" alt="Split-flap clock reading 17:14, Tuesday December 29" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center">
+<div style="flex: 1; padding: 24px 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #4A4A4A">
+<h3 style="margin: 0; font-size: 23px; line-height: 1.2; font-weight: 700">Clock</h3>
+<p style="margin: 0; font-size: 15px; color: #A8A8A8; font-weight: 500">Split-flap flip clock</p>
+<p style="margin: 8px 0 20px; font-size: 16px; color: #D0D0D0">Turn any old iPad or screen into a gorgeous split-flap flip clock. Live time, date, and a fresh daily line, with themes, ticking seconds, and countdowns to the moments you are waiting for.</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px"><a target="_blank" rel="noopener" href="https://clock.beitouroots.com" style="display: inline-flex; align-items: center; justify-content: center; min-width: 168px; min-height: 48px; padding: 0 20px; box-sizing: border-box; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; background: #ffffff; color: #000000; border: 1px solid #ffffff">Open the clock</a></div>
+</div>
+</article>
+<article style="background: #000000; border: 1px solid #4A4A4A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img loading="lazy" src="images/best-trivia-bars.jpg" alt="Best Trivia Bars home page" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
+<div style="flex: 1; padding: 24px 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #4A4A4A">
+<h3 style="margin: 0; font-size: 23px; line-height: 1.2; font-weight: 700">Best Trivia Bars</h3>
+<p style="margin: 0; font-size: 15px; color: #A8A8A8; font-weight: 500">Ranked bar-trivia directory</p>
+<p style="margin: 8px 0 20px; font-size: 16px; color: #D0D0D0">The definitive, community-ranked directory of the best bar-trivia nights in America. Find your next trivia night, vote for your favorite venue, and discover where the smartest crowds drink.</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px"><a target="_blank" rel="noopener" href="https://besttriviabars.com" style="display: inline-flex; align-items: center; justify-content: center; min-width: 168px; min-height: 48px; padding: 0 20px; box-sizing: border-box; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; background: #ffffff; color: #000000; border: 1px solid #ffffff">Explore rankings</a></div>
+</div>
+</article>
+</div>
+</section>
+</main>
 
-        <!-- BEST TRIVIA BARS -->
-        <div class="card btb">
-          <a class="card-link" href="https://besttriviabars.com" target="_blank" rel="noopener" aria-label="Visit the Best Trivia Bars website"></a>
-          <div class="ptop">
-            <div class="tile b">★</div>
-            <div>
-              <div class="pname">Best Trivia Bars</div>
-              <div class="pcat">Ranked Bar-Trivia Directory</div>
-            </div>
-          </div>
-          <p class="pdesc">The definitive, community-ranked directory of the best bar-trivia nights in America. Find your next trivia night, vote for your favorite venue, and discover where the smartest crowds drink.</p>
-          <div class="pbtns">
-            <a class="mini mini-brand" href="https://besttriviabars.com" target="_blank" rel="noopener">Explore Rankings →</a>
-          </div>
-        </div>
-
-        <!-- BEITOU ROOTS RESEARCH / THE DAILY BUZZ -->
-        <div class="card research">
-          <a class="card-link" href="https://research.beitouroots.com" target="_blank" rel="noopener" aria-label="Visit Beitou Roots Research"></a>
-          <div class="ptop">
-            <div class="tile r">🐝</div>
-            <div>
-              <div class="pname">Beitou Roots Research</div>
-              <div class="pcat">Daily Market Pulse</div>
-            </div>
-          </div>
-          <p class="pdesc">Market pulse, twice a day. The Morning and Afternoon Buzz break down the market moves that matter, plus a Big Brain deep dive, in a tone that actually keeps you reading.</p>
-          <div class="pbtns">
-            <a class="mini mini-brand" href="https://research.beitouroots.com" target="_blank" rel="noopener">Read the latest →</a>
-          </div>
-        </div>
-
-        <!-- TICKERS -->
-        <div class="card tickers">
-          <a class="card-link" href="https://tickers.beitouroots.com" target="_blank" rel="noopener" aria-label="Visit Tickers"></a>
-          <div class="ptop">
-            <div class="tile k">$</div>
-            <div>
-              <div class="pname">Tickers</div>
-              <div class="pcat">Live Stock &amp; Crypto Heat Map</div>
-            </div>
-          </div>
-          <p class="pdesc">A live, color-coded heat map of the stocks and crypto you actually watch. Green for up, red for down, refreshed in real time, with one tap to dig into any ticker.</p>
-          <div class="pbtns">
-            <a class="mini mini-brand" href="https://tickers.beitouroots.com" target="_blank" rel="noopener">Open the board →</a>
-          </div>
-        </div>
-
-        <!-- FLEETBOARD -->
-        <div class="card fleet">
-          <a class="card-link" href="https://flights.beitouroots.com" target="_blank" rel="noopener" aria-label="Visit Flights"></a>
-          <div class="ptop">
-            <div class="tile f">✈</div>
-            <div>
-              <div class="pname">Flights</div>
-              <div class="pcat">Split-Flap Airport Board</div>
-            </div>
-          </div>
-          <p class="pdesc">Turn any old iPad or screen into a beautiful, always-on split-flap departures board. Pick your home airport for live flights, or run the timeless demo board, complete with the satisfying clack.</p>
-          <div class="pbtns">
-            <a class="mini mini-brand" href="https://flights.beitouroots.com" target="_blank" rel="noopener">Open the board →</a>
-          </div>
-        </div>
-
-        <!-- CLOCK -->
-        <div class="card clock">
-          <a class="card-link" href="https://clock.beitouroots.com" target="_blank" rel="noopener" aria-label="Visit Clock"></a>
-          <div class="ptop">
-            <div class="tile c">🕒</div>
-            <div>
-              <div class="pname">Clock</div>
-              <div class="pcat">Split-Flap Flip Clock</div>
-            </div>
-          </div>
-          <p class="pdesc">Turn any old iPad or screen into a gorgeous split-flap flip clock. Live time, date, and a fresh daily line, with themes, ticking seconds, and countdowns to the moments you are waiting for.</p>
-          <div class="pbtns">
-            <a class="mini mini-brand" href="https://clock.beitouroots.com" target="_blank" rel="noopener">Open the clock →</a>
-          </div>
-        </div>
-
-        <!-- LUIS -->
-        <div class="card luis">
-          <a class="card-link" href="https://luis.beitouroots.com" target="_blank" rel="noopener" aria-label="Play Luis"></a>
-          <div class="ptop">
-            <div class="tile g">🍷</div>
-            <div>
-              <div class="pname">Luis</div>
-              <div class="pcat">Wine-Pouring Arcade Game</div>
-            </div>
-          </div>
-          <p class="pdesc">Somewhere in wine country, the lights are low, the regulars are settling in, and a little pup named Gidget is making the rounds under the stools. Made for Vanessa and Gidget, Luis hands you the lever and one simple job: pour it to the line, let the bubbly settle, and send everyone home happy.</p>
-          <div class="pbtns">
-            <a class="mini mini-brand" href="https://luis.beitouroots.com" target="_blank" rel="noopener">Pour a glass →</a>
-          </div>
-        </div>
-
-        <!-- HAGEN -->
-        <div class="card hagen">
-          <a class="card-link" href="https://hagen.beitouroots.com" target="_blank" rel="noopener" aria-label="Play Hagen"></a>
-          <div class="ptop">
-            <div class="tile g">💥</div>
-            <div>
-              <div class="pname">Hagen: City Blaster</div>
-              <div class="pcat">Arcade City Racer</div>
-            </div>
-          </div>
-          <p class="pdesc">Every kid deserves a city to blast through and a sidekick who never lets them down. Hagen gets four cities, from San Francisco to Twin Falls, plus a garage full of rides, a buddy named Captain Clawbot, and an uncle who rolls in shouting &#8220;I got you, bro!&#8221; right when you need it most.</p>
-          <div class="pbtns">
-            <a class="mini mini-brand" href="https://hagen.beitouroots.com" target="_blank" rel="noopener">Start blasting →</a>
-          </div>
-        </div>
-
-        <!-- OAKLY -->
-        <div class="card oakly">
-          <a class="card-link" href="https://oakly.beitouroots.com" target="_blank" rel="noopener" aria-label="Play Oakly"></a>
-          <div class="ptop">
-            <div class="tile g">🦄</div>
-            <div>
-              <div class="pname">Oakly: Unicorn Rescue</div>
-              <div class="pcat">Unicorn Adventure Game</div>
-            </div>
-          </div>
-          <p class="pdesc">Lost pups, muddy paws, and one brave rider on a unicorn with a magic horn. Oakly&#8217;s mission: lasso every stray, scrub away the mud at bath time, and bring them all home before the clock runs out. Pick an outfit from the closet first, and if the pups get too quick, help comes galloping in.</p>
-          <div class="pbtns">
-            <a class="mini mini-brand" href="https://oakly.beitouroots.com" target="_blank" rel="noopener">Ride now →</a>
-          </div>
-        </div>
-
-        <!-- COMPOUND -->
-        <div class="card compound">
-          <div class="ptop">
-            <div class="tile g">📈</div>
-            <div>
-              <div class="pname">Compound</div>
-              <div class="pcat">Money Life-Sim &#183; Coming Soon</div>
-            </div>
-          </div>
-          <p class="pdesc">What if you could live a whole financial life before your first paycheck? Compound starts you at 12 with a lifetime of choices ahead. Every investment, splurge, and side hustle ripples forward, so the lessons stick because you lived them, not because someone lectured you.</p>
-          <div class="pbtns">
-            <span class="mini mini-soon">Coming soon</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div class="eyebrow">Say hello</div>
-      <h2>Let's build something together.</h2>
-      <p class="sub">Press, partnerships, or just want to talk shop? The door's open.</p>
-      <a class="btn btn-primary" href="mailto:support@beitouroots.com">Let's chat <span class="arw">→</span></a>
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap foot">
-      <div>© 2026 Beitou Roots, Inc. · San Francisco, CA</div>
-    </div>
-  </footer>
-
+<footer style="border-top: 1px solid #4A4A4A; text-align: center; padding: 72px 20px 36px">
+<h2 style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: clamp(28px, 3.8vw, 46px); line-height: 1.2">Let's build something together.</h2>
+<p style="margin: 14px 0 28px; font-size: 19px">Press, partnerships, or just want to talk shop? The door's open.</p>
+<a href="mailto:support@beitouroots.com" style="display: inline-flex; align-items: center; justify-content: center; min-width: 168px; min-height: 48px; padding: 0 20px; box-sizing: border-box; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; background: #ffffff; color: #000000; border: 1px solid #ffffff">Let's chat</a>
+<p style="margin: 64px 0 0; font-size: 15px; color: #A8A8A8">© 2026 Beitou Roots, Inc. San Francisco, CA</p>
+</footer>
+</div>
 </body>
 </html>
